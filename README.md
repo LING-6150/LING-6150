@@ -63,77 +63,54 @@ Docker · Kubernetes/ACK · Helm · GitHub Actions · AWS EC2 · Linux · OpenTe
 
 ---
 
-## Featured Projects
+## 🚀 Featured Projects
 
-### [WhiteScroll — AI Whiteboard with Lean 4 Verification](https://github.com/LING-6150/whitescroll) · [Live Demo](https://ling-6150.github.io/whitescroll/board.html#friction)
+### [WhiteScroll](https://github.com/LING-6150/whitescroll) — Formal Verification & LLM Reliability · [Live Demo](https://ling-6150.github.io/whitescroll/board.html#friction)
 
-An interactive AI whiteboard that checks whether a model answered the question asked. A correct velocity, for example, still fails a request for displacement.
-
-* Integrated a second LLM pass that reads the prompt without seeing the proposed answer. **Lean 4 rules** check structured claims about word positions, diagram connections, and calculation inputs before rendering.
-* On [30 bilingual STEM Chat tasks](https://github.com/LING-6150/whitescroll/blob/32ebbc3/docs/issue-audit.md#ordinary-calculation-acceptance) with an **8K output-token cap per call**, system-level **Pass@1** was **73.3%** for DeepSeek Flash with native Lean and **70.0%** for GPT-6.2 Sol with generated rules.
-* Bound MCP edits to the selected objects and board revision. [Two-model browser tests](https://github.com/LING-6150/whitescroll/pull/62) accepted **18/18 valid edits** and rejected **18/18 stale writes** across nine commands.
+* Integrated a second LLM pass that reads the original question without seeing the proposed answer. **Lean 4 rules** check word positions, diagram connections, and calculation inputs before the whiteboard renders them.
+* Measured system-level **Pass@1** on [30 bilingual STEM Chat tasks](https://github.com/LING-6150/whitescroll/blob/32ebbc3/docs/issue-audit.md#ordinary-calculation-acceptance) under an **8K output-token cap per call**. DeepSeek Flash with native Lean scored **73.3%** and GPT-6.2 Sol with generated rules scored **70.0%**.
+* Bound MCP edits to selected objects and board revisions. [Two-model browser tests](https://github.com/LING-6150/whitescroll/pull/62) accepted **18/18 valid edits** and rejected **18/18 stale writes** across nine commands.
 
 `Lean 4` `Python` `JavaScript` `MCP` `Web Locks`
 
 ---
 
-### [InnerFlow — Stateful Agent Memory & Reliability](https://github.com/LING-6150/Ling-innerflow)
+### [InnerFlow](https://github.com/LING-6150/Ling-innerflow) — Agent Memory & Stateful Infrastructure
 
-Stateful agent backend focused on memory lifecycle, concurrency, failure semantics, retrieval, and evaluation.
+* Traced a **Redis lost-update race** to asynchronous LLM memory compaction. Designed an atomic Lua operation that replaces only the compacted prefix and tested concurrent writes against Redis.
+* Introduced **SUCCESS / PARTIAL / FAILURE** tool outcomes and a bounded retry policy, raising success on flaky tools from **69.7% to 91.2%** across 12 × 500 simulations.
+* Built cross-session memory that tracks sources, superseded facts, and context-specific exceptions. Benchmarked it against full-history, retrieval, last-write-wins, and extract-only baselines.
 
-* Diagnosed a **Redis lost-update race** where asynchronous LLM compaction could overwrite concurrent writes; designed atomic Lua prefix replacement with deterministic concurrency and real-Redis integration tests.
-* Redesigned tool outcomes around a backward-compatible **SUCCESS / PARTIAL / FAILURE** contract with retry-once and exception fail-safes, raising flaky-tool success **69.7% → 91.2%** across 12 × 500 simulations.
-* Built conflict-aware cross-session memory with supersession, context-scoped exceptions, recurrence accumulation, and source provenance; benchmarked against full-history, retrieval, LWW, and extract-only baselines.
-
-`Java 21` `Spring Boot` `Redis/Lua` `Kafka` `Python` `LangGraph4j`
+`Java 21` `Redis/Lua` `Kafka` `Python` `LangGraph4j`
 
 ---
 
-### [AI Web Generation Engine](https://github.com/LING-6150/ling-ai-generation-engine) · [Evaluation Framework](https://github.com/LING-6150/llm-codegen-eval)
+### [AI Web Generation Engine](https://github.com/LING-6150/ling-ai-generation-engine) — Code Generation & Evaluation · [Evaluation Framework](https://github.com/LING-6150/llm-codegen-eval)
 
-Natural-language requirements → generated web applications, paired with a reproducible evaluation and regression platform.
+* Coordinated **six agent roles** through typed requirements, task graphs, and review reports, with limits on refinement rounds and support for rollback.
+* Streamed model output over **Reactor SSE on Java 21 virtual threads**, isolating concurrent requests and propagating cancellations and errors.
+* Built a Python evaluation harness with Playwright smoke tests, token accounting, and offline replay. A 10-case × 3-run A/B test preserved **90% structural pass@3** while cutting code generation input tokens by **~18%**.
 
-* Coordinated **6 agent roles** through typed RequirementSpec, TaskGraph, and ReviewReport contracts with bounded refinement and rollback.
-* Bridged token streams into **Reactor SSE on Java 21 virtual threads** with concurrent request isolation and explicit cancellation/error semantics.
-* Built a Python evaluation harness with structural checks, **Playwright** browser smoke tests, health gates, failure taxonomy, token attribution, and offline replay; preserved **90% structural pass@3** while cutting CodeGen-stage input tokens by **~18%** in an isolated 10-case × 3-run A/B benchmark.
-
-`Java 21` `Spring Boot` `Vue 3` `TypeScript` `Python` `Playwright` `Redis`
+`Java 21` `Reactor` `TypeScript` `Python` `Playwright`
 
 ---
 
-### [AI Knowledge Agent Platform](https://github.com/LING-6150/ling-ai-agent)
+### [LLM Evaluation Platform](https://github.com/LING-6150/llm-eval-platform) — Distributed Evaluation Infrastructure
 
-Autonomous AI agent system integrating RAG pipelines with tool-calling agents.
+* Moved **2–37 second inference jobs** off the API request path with Kafka, retries, and dead-letter queues.
+* Implemented atomic caching with **Redis Lua** and indexed prompts in Elasticsearch for search.
+* Sustained **4,800+ requests/sec** at **328 ms p99 latency** and monitored the platform with Prometheus and Grafana.
 
-* Hybrid retrieval: vector search (PGVector HNSW) + BM25 via RRF fusion, cross-encoder reranking (ms-marco-MiniLM-L-6-v2) via Python FastAPI
-* ReAct hierarchical agent: `BaseAgent → ReActAgent → ToolCallAgent → LingManus` with stuck-state detection and human-in-the-loop escalation
-* 8 tool callbacks + custom MCP Server (Pexels image search, Stdio/SSE transport) + Amap location MCP integration
-* LangSmith tracing via OpenTelemetry · SSE streaming · CI/CD with Docker Buildx ARM→amd64
-
-`Spring Boot` `Spring AI` `PGVector` `Python FastAPI` `Vue 3` `AWS EC2` `LangSmith`
+`Apache Kafka` `Redis` `CockroachDB` `Prometheus` `Grafana`
 
 ---
 
-### [LLM Evaluation Platform](https://github.com/LING-6150/llm-eval-platform)
+## Other Projects
 
-Distributed system for benchmarking LLM reliability, latency, and output quality.
-
-* Kafka-based async pipeline decoupling model inference (2–37s) from API responses
-* Redis Lua atomic caching: latency **1,962ms → 0ms** on cache hits
-* Sustained **4,800+ req/sec**, P99 **328ms** · retry strategies + dead-letter queues
-* Elasticsearch prompt search · Prometheus + Grafana observability
-
-`Spring Boot` `Apache Kafka` `Redis` `CockroachDB` `Prometheus` `Grafana` `React`
-
----
-
-### [API Gateway & Integration Platform](https://github.com/LING-6150/API-Integrity-Platform)
-
-Distributed gateway handling authentication, routing, and traffic control across 20+ backend services.
-
-* Redis-based rate limiting and circuit breaker · AK/SK signature authentication · Dubbo RPC integration
-
-`Spring Boot` `Redis` `Dubbo`
+| Project | Engineering focus |
+| --- | --- |
+| [AI Knowledge Agent](https://github.com/LING-6150/ling-ai-agent) | Hybrid retrieval with pgvector and BM25, cross-encoder reranking, ReAct agents, and MCP tool integration |
+| [API Gateway](https://github.com/LING-6150/API-Integrity-Platform) | Redis rate limiting, circuit breaking, request signing, and Dubbo RPC across **20+ backend services** |
 
 ---
 
