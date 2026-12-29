@@ -65,6 +65,18 @@ Docker · Kubernetes/ACK · Helm · GitHub Actions · AWS EC2 · Linux · OpenTe
 
 ## Featured Projects
 
+### [WhiteScroll — AI Whiteboard with Lean 4 Verification](https://github.com/LING-6150/whitescroll) · [Live Demo](https://ling-6150.github.io/whitescroll/board.html#friction)
+
+An interactive AI whiteboard that checks whether a model answered the question asked. A correct velocity, for example, still fails a request for displacement.
+
+* Integrated a second LLM pass that reads the prompt without seeing the proposed answer. **Lean 4 rules** check structured claims about word positions, diagram connections, and calculation inputs before rendering.
+* On [30 bilingual STEM Chat tasks](https://github.com/LING-6150/whitescroll/blob/32ebbc3/docs/issue-audit.md#ordinary-calculation-acceptance) with an **8K output-token cap per call**, system-level **Pass@1** was **73.3%** for DeepSeek Flash with native Lean and **70.0%** for GPT-6.2 Sol with generated rules.
+* Bound MCP edits to the selected objects and board revision. [Two-model browser tests](https://github.com/LING-6150/whitescroll/pull/62) accepted **18/18 valid edits** and rejected **18/18 stale writes** across nine commands.
+
+`Lean 4` `Python` `JavaScript` `MCP` `Web Locks`
+
+---
+
 ### [InnerFlow — Stateful Agent Memory & Reliability](https://github.com/LING-6150/Ling-innerflow)
 
 Stateful agent backend focused on memory lifecycle, concurrency, failure semantics, retrieval, and evaluation.
