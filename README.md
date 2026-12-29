@@ -114,18 +114,6 @@ Autonomous AI agent system integrating RAG pipelines with tool-calling agents.
 
 ---
 
-### [Ling Clinic — AI Healthcare Platform](https://github.com/LING-6150/Ling-clinic-healthcare) · [Live Demo](http://98.93.64.174)
-
-Full-stack clinic platform with a RAG-based AI health assistant grounded in an internal medical knowledge base.
-
-* RAG pipeline: PDF ingestion → SHA-256 dedup → chunking → OpenAI embedding → PGVector (HNSW) → hybrid retrieval → RRF → SSE streaming
-* RAGAS evaluation: Faithfulness **0.896** · Answer Relevancy **0.952** · Latency **310ms**
-* Patient booking system + admin document upload pipeline + knowledge base management
-
-`Spring Boot` `Vue 3` `PostgreSQL` `PGVector` `OpenAI` `AWS EC2` `Nginx`
-
----
-
 ### [LLM Evaluation Platform](https://github.com/LING-6150/llm-eval-platform)
 
 Distributed system for benchmarking LLM reliability, latency, and output quality.
